@@ -1,0 +1,19 @@
+version: "3.8"
+
+services:
+  backend:
+    build:
+      context: ./ESBackend
+      dockerfile: docker/dev.Dockerfile
+    ports:
+      - 8072:8000
+
+  frontend:
+    depends_on:
+      - backend
+    build:
+      context: ./ESFrontend
+      dockerfile: docker/dev.Dockerfile
+    ports:
+      - 8070:80
+      - 8071:443

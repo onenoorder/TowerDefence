@@ -1,0 +1,56 @@
+<!DOCTYPE html>
+<html lang="en">
+	<head>
+		<meta charset="utf-8" />
+		<title>Admin</title>
+		<link rel="stylesheet" type="text/css" href="../style.css" />
+		<script src="https://ajax.googleapis.com/ajax/libs/jquery/2.1.4/jquery.min.js"></script>
+		<script src="https://cdn.socket.io/3.1.3/socket.io.min.js" integrity="sha384-cPwlPLvBTa3sKAgddT6krw0cJat7egBga3DJepJyrLl4Q9/5WLra3rrnMcyTyOnh" crossorigin="anonymous"></script>
+		<script src="../socket.js"></script>
+		<script>
+			$(document).ready(function() {
+				socket.on('lobby', function (data) {
+					$('.lobby ul').empty();
+					for (i = 0; i < data.games.length; i++) {
+						var checked = data.games[i].active ? " checked" : "";
+						var disabled = data.games[i].playing ? "disabled='disabled'" : "";
+						var input = "<input type='checkbox' name='" + i + "' value='" + i + "'" + checked + " onclick='setGame(" + i + ")' " + disabled + " />";
+						var removeHref = data.games[i].playing ? "" : "<a href='#' onclick='removeGame(" + i + ")'><small>Remove</small></a>";
+						$('.lobby ul').append("<li>" + input + "Lobby #" + i + " (" + data.games[i].players.length + "/4 + " + data.games[i].viewers.length  + ") " + removeHref + "</li>");
+                    }
+					
+					$('.players ul').empty();
+					for (i = 0; i < data.players.length; i++) {
+						$('.players ul').append("<li>" + data.players[i].name + " (Lvl. " + data.players[i].level + ")</li>");
+					}
+
+                    $('.playerCount').html(data.players.length);
+                    $('.lobbiesCount').html(data.games.length);
+                });
+				
+				$('.addGame').click(function() {
+					socket.emit("addGame");
+				});
+			});
+
+			function setGame(gameID){
+				socket.emit("setGame", gameID);
+			}
+
+            function removeGame(gameID){
+                socket.emit("removeGame", gameID);
+            }
+		</script>
+	</head>
+	<body>
+		<div class="lobby">
+            <h3>Lobbies (<span class="lobbiesCount">0</span>)</h3>
+            <button class="btn addGame" name="addGame">Create new lobby</button>
+            <ul></ul>
+        </div>
+        <div class="players">
+            <h3>Players Online (<span class="playerCount">0</span>)</h3>
+            <ul></ul>
+        </div>
+	</body>
+</html>

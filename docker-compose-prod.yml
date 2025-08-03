@@ -1,0 +1,46 @@
+version: "3.8"
+
+services:
+  backend:
+    image: es-castle:5000/epicsoft_tower_defence/backend
+    build:
+      context: ./ESBackend
+      dockerfile: docker/prod.Dockerfile
+    ports:
+      - 8072:8000
+    restart: always
+    volumes:
+      - certbot_conf.vol:/etc/letsencrypt
+    deploy:
+        resources:
+            limits:
+                cpus: '0.1'
+                memory: 100M
+        placement:
+            constraints: [node.role == manager, node.labels.arc == x64]
+
+  frontend:
+    image: es-castle:5000/epicsoft_tower_defence/frontend
+    depends_on:
+      - backend
+    build:
+      context: ./ESFrontend
+      dockerfile: docker/prod.Dockerfile
+    ports:
+      - 8070:80
+      - 8071:443
+    restart: always
+    deploy:
+        resources:
+            limits:
+                cpus: '0.1'
+                memory: 100M
+        placement:
+            constraints: [node.role == manager, node.labels.arc == x64]
+
+volumes:
+  certbot_conf.vol:
+    driver_opts:
+      type: "nfs"
+      o: "addr=es-castle,nfsvers=4,nolock,soft,rw"
+      device: ":/CertBot/letsencrypt"

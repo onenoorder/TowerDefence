@@ -1,0 +1,64 @@
+<!DOCTYPE html>
+<html lang="en">
+	<head>
+		<meta charset="utf-8" />
+		<title>Game</title>
+		<link rel="stylesheet" type="text/css" href="style.css" />
+        <script type="text/javascript" src="https://ajax.googleapis.com/ajax/libs/jquery/1.5.0/jquery.min.js"></script>
+		<script type="text/javascript" src="https://ajax.googleapis.com/ajax/libs/jqueryui/1.8.9/jquery-ui.min.js"></script>
+		<script src="https://cdn.socket.io/3.1.3/socket.io.min.js" integrity="sha384-cPwlPLvBTa3sKAgddT6krw0cJat7egBga3DJepJyrLl4Q9/5WLra3rrnMcyTyOnh" crossorigin="anonymous"></script>
+		<script src="socket.js"></script>
+		<script type="text/javascript" src="game.js"></script>
+	</head>
+	<body>
+		<aside class="leftSection">
+			<div class="itemList">
+                <strong>Items</strong>
+            </div>
+            <div class="playerList">
+                <strong>Players</strong>
+                <ul>
+                    <li><span class="viewersCounter">0</span> Viewer(s)</li>
+                </ul><br />
+                <a href="#" id="howToPlay" class="btn">How to Play?</a>
+                <a href="lobby.html" class="btn">Leave Lobby</a>
+            </div>
+        </aside>
+		<div class="gameSection"></div>
+        <aside class="rightSection">
+            <div class="chatList">
+                <strong>Chat</strong>
+                    <ul class="chatMessages"></ul>
+                <div class="chatActions">
+                    <textarea rows="4" cols="35" id="inputChat" class="inputChat">Type your message...</textarea>
+                    <small>Press 'Shift' + <br />'Enter' or</small>
+                    <input type="submit" value="Send" class="btn btnSend" id="btnSend"/>
+                </div>
+            </div>
+        </aside>
+        <section id="howToPlayInfo" class="howToPlayInfo" hidden>
+            <a href="#" id="closeBtn" class="closeBtn">Close</a>
+            <h3>How to Play</h3>
+            <p>
+                <strong>Nexus</strong><br /><br />
+                <img src="gfx/nexus_area0.png"><br />
+                The Nexus is your main base.<br /> Destroy the enemy nexus in order to win the game.
+            </p>
+            <p>
+                <strong>Tower</strong><br /><br />
+                <img src="gfx/tower.png"><br />
+                Use towers to defend your Nexus.<br /> Drag and drop a tower from the 'Items' list into your area for '100' points.
+            </p>
+            <p>
+                <strong>Target</strong><br /><br />
+                <img src="gfx/target.png"><br />
+                Drag the 'target' icon to the enemy area you wish to attack.<br /> Units from your Nexus will automatically attack the selected player.
+            </p>
+            <p>
+                <strong>Upgrades</strong><br /><br />
+                You can upgrade your Towers and Nexus by clicking on it.<br /> This adds additional HP to the selected unit.<br />
+                Hover a building with your mouse to see its current stats.
+            </p>
+        </section>
+	</body>
+</html>

@@ -1,0 +1,66 @@
+<!DOCTYPE html>
+<html lang="en">
+	<head>
+		<meta charset="utf-8" />
+		<title>Login in</title>
+		<link rel="stylesheet" type="text/css" href="style.css" />
+		<script src="https://ajax.googleapis.com/ajax/libs/jquery/2.1.4/jquery.min.js"></script>
+		<script src="https://cdn.socket.io/3.1.3/socket.io.min.js" integrity="sha384-cPwlPLvBTa3sKAgddT6krw0cJat7egBga3DJepJyrLl4Q9/5WLra3rrnMcyTyOnh" crossorigin="anonymous"></script>
+		<script src="socket.js"></script>
+		<script>
+			$(document).ready(function() {
+				if(localStorage.getItem("playerID") != null) {
+					// Check if socket id is valid
+					socket.emit('playerCheck', localStorage.getItem("playerID"));
+				}
+
+				socket.on('playerCheck', function (data) {
+					if(data) {
+						// Forward to lobby
+						window.location.href = "lobby.html";
+					}
+				});
+
+				socket.on('setSocketID', function (data) {
+					localStorage.setItem('playerID', data);
+				});
+
+				socket.on('playerName', function (data) {
+					// Check if playerName has been set
+					if(data) {
+						// Forward to lobby
+						window.location.href = "lobby.html";
+					} else {
+						// Show error message
+						$("#errorMessages").append("<li>Username already exists</li>").show();
+					}
+				});
+
+				$("#btnPlay").on('click', function() {
+					var userName = $("#userName").val();
+					$("#errorMessages li").remove();
+
+					socket.emit('playerName', userName);
+				});
+
+				$("#userName").keypress(function(e){
+					if (e.which == 13) {
+						var userName = $("#userName").val();
+						$("#errorMessages li").remove();
+
+						socket.emit('playerName', userName);
+					}
+				});
+			});
+		</script>
+	</head>
+	<body>
+		<div class="container text-center">
+			<h1>Tower Defense</h1>
+			<ul id="errorMessages" hidden></ul>
+			<label for="userName">Enter your username</label><br />
+			<input type="text" id="userName" placeholder="UnknownPlayer" /><br />
+			<input type="submit" id="btnPlay" class="btn btnPlay" value="Play!" />
+		</div>
+	</body>
+</html>
